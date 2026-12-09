@@ -1,5 +1,23 @@
 # GGWP: Deep Learning Pairs Trading System
 
+## Research context
+
+This work was carried out in Prof. Tian-Shyr Dai's lab at National Yang Ming Chiao Tung
+University, supported by Taiwan's NSTC Undergraduate Research Fellowship.
+
+The underlying method is **GCDLNet** (Gumbel Copula Deep Learning Network), which models
+the joint distribution of a spread's `rtop` / `top` / `close` with Gumbel marginals and a
+Gaussian copula, then maximizes expected profit analytically over a *continuous* opening
+threshold instead of choosing from a discrete candidate set. It was developed and
+validated on Taiwan intraday equities, and is described in a paper currently under review
+at *Expert Systems with Applications*.
+
+**This repository is the US large-cap extension of that method.** The tail structure the
+model learned on Taiwan data did not transfer directly to US markets, and the `analysis/`
+directory holds the diagnostics from investigating why: regime-split comparisons,
+threshold (`To`) distributions, probability-filter calibration, and `rtop` distribution
+statistics.
+
 GGWP (Gaussian-copula/Gumbel distribution With Pairs trading) is a deep learning-based
 intraday pairs trading system for US large-cap equities. It replaces the discrete-action
 reinforcement learning approaches common in prior pairs-trading literature with a
