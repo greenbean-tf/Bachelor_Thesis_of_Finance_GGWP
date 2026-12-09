@@ -28,6 +28,16 @@ action-space discretization and no policy-gradient training required.
 
 ## Method Summary
 
+![Threshold selection and the three key spread quantities](docs/images/fig1_threshold_dilemma.png)
+
+*The three quantities the model predicts. Left: a normalized spread over one trading day.
+`rtop` is the furthest the spread travels before it last reverts to the mean, `top` is its
+maximum deviation, and `close` is where it ends at market close. Right: expected profit as
+a function of the opening threshold. A threshold at or below `rtop` closes on mean
+reversion and profits; a threshold between `rtop` and `top` opens a position that never
+reverts and is force-closed at a loss. The gap between those two outcomes is why the
+threshold has to be chosen from a continuous range rather than a discrete grid.*
+
 1. **Pair selection & spread construction** — For every trading day, all candidate stock
    pairs from the stock pool are tested for cointegration using the Johansen test. Pairs
    that pass are assigned a cointegrating vector β = (β₁, β₂) that defines a mean-reverting
@@ -47,6 +57,13 @@ action-space discretization and no policy-gradient training required.
    or dynamic/std-dev-based) drives an intraday backtest simulation: positions open when
    the live spread crosses `To`, and close on mean-reversion, stop-loss, or forced closure
    at the end of the trading period (no overnight positions).
+
+![Intraday trading scenarios](docs/images/fig4_trading_scenarios.png)
+
+*The three ways a position closes. `A` trajectories revert to the mean and close for a
+profit; `B` trajectories keep diverging and hit the stop-loss at `Tsl`; `C` trajectories do
+neither and are force-closed at the end of the trading period. No position is held
+overnight.*
 
 ## Repository Structure
 
@@ -147,6 +164,14 @@ GGWP_US_LLTL/
 
 ## Model Architecture (`GGPTS`, `src/model.py`)
 
+![Backbone model](docs/images/fig7_backbone_model.png)
+
+*The backbone. Augmented formation-period series go through the ResNet module for local
+features and the Transformer encoder for global ones, then five prediction heads emit the
+reversion probability and the parameters of the joint distribution: Gumbel location/scale
+for `rtop` and `top`, normal mean/std for `close`, and the three Gaussian-copula
+correlations linking them.*
+
 - **Feature extraction:** ResNet with 4 residual blocks (channel widths 3→128→256→512→1024)
   over the 3-channel (spread, stock-1 return, stock-2 return) formation-period time series.
 - **Temporal encoding:** an 8-layer Transformer encoder (1024-dim, 4 attention heads) over
@@ -193,3 +218,10 @@ python clean_data.py
 cd src
 python main.py
 ```
+
+---
+
+## Figure credits
+
+The three method figures above are from the GCDLNet manuscript (under review at *Expert
+Systems with Applications*) and are reproduced here with the lab's permission.
