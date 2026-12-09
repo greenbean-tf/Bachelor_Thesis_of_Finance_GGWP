@@ -1,10 +1,6 @@
 # GGWP: Deep Learning Pairs Trading System
 
 ## Research context
-
-This work was carried out in Prof. Tian-Shyr Dai's lab at National Yang Ming Chiao Tung
-University, supported by Taiwan's NSTC Undergraduate Research Fellowship.
-
 The underlying method is **GCDLNet** (Gumbel Copula Deep Learning Network), which models
 the joint distribution of a spread's `rtop` / `top` / `close` with Gumbel marginals and a
 Gaussian copula, then maximizes expected profit analytically over a *continuous* opening
@@ -221,7 +217,3 @@ python main.py
 
 ---
 
-## Figure credits
-
-The three method figures above are from the GCDLNet manuscript (under review at *Expert
-Systems with Applications*) and are reproduced here with the lab's permission.
